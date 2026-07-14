@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Email Writer</title>
+
+  <!-- Google Fonts: a serif for the "letterhead" heading, a clean sans for body text,
+       and a monospace font for small technical details like counters -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ PAGE WRAPPER ============ -->
+  <div class="page">
+
+    <!-- ============ HEADER / LETTERHEAD ============ -->
+    <header class="site-header">
+      <div class="stamp" aria-hidden="true">
+        <span class="stamp-icon">✉</span>
+      </div>
+      <h1>AI Email Writer</h1>
+      <p class="subtitle">Tell it what you need to say. It writes the letter.</p>
+    </header>
+
+    <!-- ============ MAIN CARD (the "envelope") ============ -->
+    <main class="envelope-card">
+
+      <!-- Airmail striped border, purely decorative -->
+      <div class="airmail-border" aria-hidden="true"></div>
+
+      <div class="card-inner">
+
+        <!-- ============ API KEY SECTION ============ -->
+        <section class="field-group api-section">
+          <label for="apiKey">
+            OpenAI API Key
+            <span class="hint">(stored only in this browser tab — never sent anywhere but OpenAI)</span>
+          </label>
+          <input
+            type="password"
+            id="apiKey"
+            placeholder="sk-..."
+            autocomplete="off"
+          />
+        </section>
+
+        <!-- ============ EMAIL PURPOSE INPUT ============ -->
+        <section class="field-group">
+          <label for="purpose">What is this email about?</label>
+          <textarea
+            id="purpose"
+            rows="4"
+            maxlength="400"
+            placeholder="e.g. Ask my manager for 3 days of leave next week for a family event"
+          ></textarea>
+          <!-- Character counter updates live via script.js -->
+          <div class="char-counter"><span id="charCount">0</span> / 400 characters</div>
+        </section>
+
+        <!-- ============ DROPDOWNS ROW ============ -->
+        <section class="field-row">
+
+          <div class="field-group">
+            <label for="emailType">Email type</label>
+            <select id="emailType">
+              <option value="Leave Request">Leave Request</option>
+              <option value="Job Application">Job Application</option>
+              <option value="Meeting Request">Meeting Request</option>
+              <option value="Complaint">Complaint</option>
+              <option value="Thank You">Thank You</option>
+              <option value="Custom">Custom</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="tone">Tone</label>
+            <select id="tone">
+              <option value="Professional">Professional</option>
+              <option value="Friendly">Friendly</option>
+              <option value="Formal">Formal</option>
+              <option value="Casual">Casual</option>
+            </select>
+          </div>
+
+        </section>
+
+        <!-- ============ ACTION BUTTONS ============ -->
+        <section class="action-row">
+          <button id="generateBtn" class="btn btn-primary">
+            <span id="generateBtnText">Generate Email</span>
+            <!-- Spinner shown only while waiting for the AI response -->
+            <span id="spinner" class="spinner hidden" aria-hidden="true"></span>
+          </button>
+          <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+        </section>
+
+        <!-- ============ ERROR MESSAGE BOX ============ -->
+        <p id="errorBox" class="error-box hidden"></p>
+
+        <!-- ============ OUTPUT AREA ============ -->
+        <section class="output-section">
+          <div class="output-header">
+            <label for="output">Generated email</label>
+            <span id="wordCount" class="word-count">0 words</span>
+          </div>
+
+          <textarea
+            id="output"
+            rows="12"
+            readonly
+            placeholder="Your generated email will appear here..."
+          ></textarea>
+
+          <button id="copyBtn" class="btn btn-secondary" type="button">Copy Email</button>
+          <!-- Small confirmation text shown briefly after copying -->
+          <span id="copyConfirm" class="copy-confirm hidden">Copied!</span>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <p>Built as a college internship project — HTML, CSS &amp; JavaScript, powered by the OpenAI API.</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

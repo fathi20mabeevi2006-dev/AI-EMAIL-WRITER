@@ -1,0 +1,373 @@
+/* =========================================================
+   DESIGN TOKENS
+   All colors, fonts and spacing are defined once here so the
+   whole app stays consistent and is easy to re-theme later.
+   ========================================================= */
+:root {
+  /* Colors */
+  --color-bg: #eef1f6;         /* page background - cool paper tone */
+  --color-card: #ffffff;       /* main card background */
+  --color-ink: #1b2a4a;        /* deep navy - headings, primary text */
+  --color-text: #2b2b2b;       /* body text */
+  --color-muted: #6b7280;      /* secondary/help text */
+  --color-border: #dfe3ea;     /* soft borders */
+  --color-gold: #c9a227;       /* accent - buttons, highlights */
+  --color-gold-dark: #a9860f;
+  --color-airmail-red: #c8383a;   /* airmail stripe color 1 */
+  --color-airmail-blue: #2c4c7c;  /* airmail stripe color 2 */
+  --color-error-bg: #fdecec;
+  --color-error-text: #9a1f22;
+
+  /* Typography */
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Work Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Layout */
+  --radius: 10px;
+  --max-width: 720px;
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  /* Subtle paper texture using two faint radial gradients */
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(27, 42, 74, 0.03), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(201, 162, 39, 0.05), transparent 40%);
+  font-family: var(--font-body);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+/* =========================================================
+   HEADER / LETTERHEAD
+   ========================================================= */
+.site-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.stamp {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border: 2px dashed var(--color-gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-card);
+}
+
+.stamp-icon {
+  font-size: 24px;
+  color: var(--color-ink);
+}
+
+.site-header h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.4rem;
+  color: var(--color-ink);
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+/* =========================================================
+   ENVELOPE CARD
+   The "signature" visual element: a card wrapped with a
+   diagonal red/blue airmail stripe, like the border printed
+   around classic international airmail envelopes.
+   ========================================================= */
+.envelope-card {
+  position: relative;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px -20px rgba(27, 42, 74, 0.25);
+  padding: 10px;
+}
+
+.airmail-border {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  padding: 6px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-airmail-red) 0px,
+    var(--color-airmail-red) 14px,
+    var(--color-card) 14px,
+    var(--color-card) 20px,
+    var(--color-airmail-blue) 20px,
+    var(--color-airmail-blue) 34px,
+    var(--color-card) 34px,
+    var(--color-card) 40px
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.card-inner {
+  position: relative;
+  background: var(--color-card);
+  border-radius: 6px;
+  padding: 32px 28px;
+}
+
+@media (max-width: 500px) {
+  .card-inner {
+    padding: 24px 18px;
+  }
+}
+
+/* =========================================================
+   FORM FIELDS
+   ========================================================= */
+.field-group {
+  margin-bottom: 20px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 500px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  margin-bottom: 6px;
+}
+
+.hint {
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  margin-left: 4px;
+}
+
+input[type="password"],
+textarea,
+select {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: #fbfcfe;
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(27, 42, 74, 0.12);
+}
+
+select {
+  cursor: pointer;
+}
+
+.char-counter {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin-top: 4px;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.action-row {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 22px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--color-ink);
+  color: #ffffff;
+  flex: 1;
+  justify-content: center;
+}
+
+.btn-primary:hover {
+  background: #16223c;
+  box-shadow: 0 8px 18px -8px rgba(27, 42, 74, 0.6);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-border);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-ink);
+}
+
+.btn-secondary {
+  background: var(--color-gold);
+  color: #2b2205;
+  margin-top: 12px;
+}
+
+.btn-secondary:hover {
+  background: var(--color-gold-dark);
+  color: #ffffff;
+}
+
+.copy-confirm {
+  margin-left: 10px;
+  font-size: 0.85rem;
+  color: #1a7f37;
+  font-weight: 600;
+}
+
+/* =========================================================
+   LOADING SPINNER
+   Small rotating ring shown inside the Generate button
+   while the API request is in flight.
+   ========================================================= */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   ERROR MESSAGE
+   ========================================================= */
+.error-box {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+  border: 1px solid rgba(154, 31, 34, 0.25);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  margin: 4px 0 16px;
+}
+
+/* =========================================================
+   OUTPUT SECTION
+   ========================================================= */
+.output-section {
+  margin-top: 28px;
+  border-top: 1px dashed var(--color-border);
+  padding-top: 22px;
+}
+
+.output-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.word-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+#output {
+  background: #fbfcfe;
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  text-align: center;
+  margin-top: 28px;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+/* =========================================================
+   UTILITY
+   ========================================================= */
+.hidden {
+  display: none !important;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+  .btn {
+    transition: none;
+  }
+}
